@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lousa — Manual rápido</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1f2937; font-size: 10.5pt; line-height: 1.42; margin: 0;
+  }
+  .capa { text-align: center; padding-top: 24px; }
+  .capa h1 { font-size: 30pt; margin: 0 0 6px; color: #1f2937; letter-spacing: -1px; }
+  .capa .sub { font-size: 13pt; color: #2563eb; margin-bottom: 4px; }
+  .capa .frase { color: #6b7280; font-size: 10.5pt; margin-top: 8px; }
+  .capa .lousaMini {
+    display: inline-block; margin-top: 18px; background: #1f2937; color: #e5e7eb;
+    border-radius: 12px; padding: 12px 22px; font-size: 11pt; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  h2 {
+    font-size: 14pt; margin: 0 0 8px; padding-bottom: 5px;
+    border-bottom: 3px solid #2563eb; color: #111827;
+  }
+  h3 { font-size: 11.5pt; margin: 11px 0 4px; color: #1f2937; }
+  p { margin: 5px 0; }
+  ul { margin: 5px 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  b { color: #111827; }
+  .pagina { page-break-after: always; }
+  .pagina:last-child { page-break-after: auto; }
+
+  /* caixinhas que imitam a interface */
+  .barra {
+    background: #1f2937; border-radius: 8px; padding: 6px 9px; margin: 7px 0;
+    color: #e5e7eb; font-size: 9.5pt; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  }
+  .barra .b { background: #374151; border: 1px solid #4b5563; border-radius: 5px; padding: 1px 6px; }
+  .barra .rot { color: #9ca3af; font-size: 9pt; margin-right: 3px; }
+  .paleta {
+    background: #1f2937; border-radius: 8px; padding: 7px; display: inline-block;
+    color: #e5e7eb; font-size: 9.5pt; margin: 5px 0;
+  }
+  .paleta .b { background: #374151; border: 1px solid #4b5563; border-radius: 5px; padding: 1px 6px; margin: 2px; display: inline-block; }
+
+  .aviso {
+    background: #fef3c7; border-left: 5px solid #f59e0b; padding: 7px 11px;
+    border-radius: 0 6px 6px 0; margin: 9px 0; font-size: 10pt;
+  }
+  .dica {
+    background: #eff6ff; border-left: 5px solid #2563eb; padding: 7px 11px;
+    border-radius: 0 6px 6px 0; margin: 9px 0; font-size: 10pt;
+  }
+  .passo { display: flex; gap: 8px; margin: 6px 0; align-items: flex-start; }
+  .passo .n {
+    flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: #2563eb;
+    color: #fff; font-size: 10pt; font-weight: bold; text-align: center; line-height: 20px; margin-top: 1px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0; font-size: 9.8pt; }
+  th, td { border: 1px solid #d1d5db; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #1f2937; color: #fff; font-size: 9.5pt; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  td.k { font-weight: bold; white-space: nowrap; color: #2563eb; }
+  .duas { display: flex; gap: 14px; }
+  .duas > div { flex: 1; }
+  #sec8 table { font-size: 9.2pt; }
+  #sec8 th, #sec8 td { padding: 3px 6px; }  .nav { background:#1f2937; padding:8px 14px; font-size:11pt; }
+  .nav a { color:#93c5fd; margin-right:16px; text-decoration:none; }
+  @media screen { body { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; } .pagina { border-bottom: 1px dashed #d1d5db; padding-bottom: 20px; margin-bottom: 20px; } }
+  @media print { .nav { display:none; } }
+  .fim { text-align: center; color: #9ca3af; font-size: 9pt; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">← Início</a><a href="index.html">✒️ Abrir a Lousa</a><a href="Manual-da-Lousa.pdf">📄 Manual em PDF</a><a href="../en/manual.html">🇬🇧 English</a></div>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<div class="pagina">
+  <div class="capa">
+    <h1>Lousa</h1>
+    <div class="sub">Manual rápido</div>
+    <div class="frase">Como usar a lousa digital que roda direto no navegador</div>
+    <div class="lousaMini">✒️ caneta &nbsp;·&nbsp; 🧽 borracha &nbsp;·&nbsp; 🔤 texto &nbsp;·&nbsp; 📄 páginas &nbsp;·&nbsp; 🔊 áudio</div>
+  </div>
+
+  <div style="margin-top:40px">
+    <h2>1. O que é e como abrir</h2>
+
+    <p>A Lousa é uma lousa digital <b>gratuita</b> que roda direto no navegador.
+    <b>Não precisa instalar nada nem criar conta</b>, e tudo o que você faz fica guardado <b>só no seu computador</b>
+    — ninguém mais vê o seu material.</p>
+
+    <div class="passo"><div class="n">1</div><div>Abra o link da Lousa no <b>Google Chrome</b> ou no <b>Microsoft Edge</b>
+    (é onde tudo funciona, inclusive salvar direto numa pasta).</div></div>
+    <div class="passo"><div class="n">2</div><div>Coloque a página nos <b>favoritos</b> (Ctrl+D) pra achar rápido na próxima aula.</div></div>
+    <div class="passo"><div class="n">3</div><div>Pronto: a lousa abre em branco (ou com o que você já tinha feito, porque ela lembra do último trabalho).</div></div>
+
+    <div class="dica">
+      <b>💡 Quer usar sem internet?</b> Na página inicial, clique em <b>⬇️ Baixar</b> e guarde o arquivo
+      <b>lousa.html</b> no computador. Depois é só dar <b>clique duplo</b> nele (se o Windows perguntar, escolha o Chrome).
+      A versão baixada e a versão do link guardam o trabalho automático <b>separadas</b> — pra passar uma aula
+      de uma pra outra, use <b>💾 Salvar</b> numa e <b>📂 Abrir</b> na outra.
+    </div>
+
+    <div class="aviso">
+      <b>⚠️ Importante — sempre salve o seu trabalho.</b><br>
+      A Lousa guarda uma cópia de segurança dentro do navegador do computador onde você está,
+      mas essa cópia fica <b>só neste navegador, neste computador</b> (e some se você limpar os dados do navegador).
+      Para guardar de verdade (e poder levar pra outra máquina), use <b>💾 Salvar</b> ou <b>📋 Salvar como</b>
+      e guarde o arquivo <b>.json</b> que ele gerar.
+    </div>
+
+    <h2>2. A tela</h2>
+
+    <p><b>Barra de cima</b> — cores, 3 espessuras de traço, desfazer e páginas:</p>
+    <div class="barra">
+      <span class="b">🛠️ Ferramentas ▾</span>
+      <span class="rot">cores</span>
+      <span class="b">⚫</span><span class="b">🔴</span><span class="b">🔵</span><span class="b">🟢</span>
+      <span class="rot">Traço</span><span class="b">▂</span><span class="b">▄</span><span class="b">▬</span>
+      <span class="b">↶</span><span class="b">↷</span>
+      <span class="b">‹</span><span class="b">Página 1 de 1</span><span class="b">›</span><span class="b">➕</span><span class="b">⧉</span><span class="b">🗑️</span>
+    </div>
+
+    <p><b>Barra de baixo</b> — zoom e arquivo:</p>
+    <div class="barra">
+      <span class="b">🧹 Limpar página</span>
+      <span class="b">🔍−</span><span class="b">100%</span><span class="b">🔍+</span><span class="b">⌂ Ajustar</span><span class="b">📐 A4</span>
+      <span style="flex:1"></span>
+      <span class="b">⚙️</span><span class="b">📄 Novo</span><span class="b">📂 Abrir</span>
+      <span class="b">💾 Salvar</span><span class="b">📋 Salvar como</span><span class="b">📄 PDF</span>
+    </div>
+
+    <p style="font-size:9.6pt;color:#6b7280;margin:6px 0">💡 Fundo da lousa <b>cinza clarinho</b> (não cansa a vista);
+    no <b>PDF</b>, nas miniaturas e nas capturas ele continua <b>branco</b>.</p>
+
+    <p><b>Paleta flutuante</b> (vem <b>na horizontal, embaixo da tela</b> — arraste pelo <b>⋮⋮</b> pra levar pra
+    onde quiser e clique no <b>⇅</b> pra virar na vertical, do lado esquerdo):</p>
+    <div class="paleta">
+      <span class="b">⋮⋮</span><span class="b">⇅</span>
+      <span class="b">➤</span><span class="b">🖐️</span><span class="b">✒️</span><span class="b">🖍️</span><span class="b">📏</span>
+      <span class="b">🧽</span><span class="b">🔤</span><span class="b">📷</span><span class="b">🔗</span><span class="b">⛓️</span>
+    </div>
+
+    <div class="dica">
+      <b>💡 Duas posições:</b> a paleta fica <b>deitada embaixo</b> (padrão) ou <b>em pé no lado esquerdo</b> —
+      é só clicar no botão <b>⇅</b> que ela vira. A Lousa <b>lembra</b> a posição que você deixou,
+      então da próxima vez ela já abre do jeito que você deixou.
+    </div>
+
+    <p><b>Aba de páginas</b>: a etiqueta <b>▤ Páginas</b> que fica na borda direita da tela.</p>
+    <p><b>Aba de utilitários</b>: a etiqueta <b>🎲 Utilitários</b>, <b>embaixo</b> da de Páginas —
+    é de lá que saem o <b>cronômetro</b>, os <b>dados</b> e o <b>tabuleiro</b> (seção 8).</p>
+    <p><b>Gaveta</b>: a etiqueta <b>⭐ Gaveta</b>, embaixo da de Utilitários — páginas guardadas
+    pra usar em qualquer aula (seção 9).</p>
+  </div>
+</div>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<div class="pagina">
+  <h2>3. Desenhando</h2>
+
+  <h3>Escolher a ferramenta</h3>
+  <p>Clique em um ícone da paleta (ou em <b>🛠️ Ferramentas ▾</b> na barra de cima) e comece a desenhar
+  arrastando o mouse na lousa.</p>
+
+  <table>
+    <tr><th style="width:70px">Ícone</th><th style="width:150px">Ferramenta</th><th>O que faz</th></tr>
+    <tr><td>✒️</td><td>Caneta</td><td>Traço fino e escuro, para escrever e desenhar.</td></tr>
+    <tr><td>✏️</td><td>Lápis</td><td>Traço mais leve (fica em <b>Ferramentas ▾</b>).</td></tr>
+    <tr><td>🖍️</td><td>Marca-texto</td><td>Rabisco grosso e transparente, pra destacar palavra.</td></tr>
+    <tr><td>📏</td><td>Reta</td><td>Linha reta: clique no ponto inicial, arraste até o final.</td></tr>
+    <tr><td>🔤</td><td>Texto</td><td>Clica e escreve na lousa. Ao clicar fora, a Lousa volta pra setinha ➤ sozinha (pra não criar outra caixa sem querer). Pra escrever outro texto, clique aqui de novo.</td></tr>
+    <tr><td>🧽</td><td>Borracha</td><td>Apaga <b>só caneta, lápis, marca-texto e reta</b> — imagens, textos e áudios ficam intactos.</td></tr>
+    <tr><td>➤</td><td>Selecionar</td><td>Clica em um objeto pra selecionar; arrasta pra mover; puxa as “bolinhas” das pontas pra redimensionar.</td></tr>
+    <tr><td>🖐️</td><td>Mão</td><td>Arrasta a tela (move a lousa pra cima, baixo e lados).</td></tr>
+    <tr><td>🖼️</td><td>Imagem</td><td>Clica e escolhe uma foto do computador; ela aparece na lousa.</td></tr>
+    <tr><td>🔊</td><td>Som</td><td>Clica e escolhe um arquivo .mp3; fica um botãozinho de áudio na página — clique nele pra tocar. O <b>pause não volta pro começo</b>: dá pra continuar de onde parou.</td></tr>
+    <tr><td>🔍</td><td>Lupa</td><td>Passa o mouse e vê ampliado o que está embaixo.</td></tr>
+    <tr><td>🔷</td><td>Formas</td><td>Abre as <b>formas geométricas</b> (quadrado, triângulo, losango, estrela, círculo, hexágono e balões). A forma nasce com a cor escolhida — arraste e redimensione.</td></tr>
+    <tr><td>📷</td><td>Capturar</td><td>Arrasta um retângulo e recorta aquela parte. O recorte entra na lousa do <b>mesmo tamanho</b> que você pegou.</td></tr>
+    <tr><td>🔗 ⛓️</td><td>Agrupar / desagrupar</td><td>Junta vários objetos selecionados em um só (e volta atrás).</td></tr>
+  </table>
+
+  <h3>Cor e espessura do traço</h3>
+  <ul>
+    <li>Os <b>potinhos de cor</b> escolhem a cor (o quadradinho serve pra qualquer outra) e os
+    <b>3 botões de Traço</b> deixam o traço <b>fino, médio ou grosso</b> — um clique já muda,
+    sem arrastar a bolinha procurando o mesmo número.</li>
+    <li><b>Dica:</b> selecione um objeto com a ➤ e mude cor/espessura — muda nele na hora. <b>A cor só afeta o que está selecionado</b>; trocar de ferramenta e escolher uma cor vale pro que você for <b>desenhar a seguir</b>.</li>
+  </ul>
+
+  <h3>A borracha</h3>
+  <ul>
+    <li>Ela apaga <b>apenas os traços feitos à mão</b> (caneta, lápis, marca-texto e reta) e <b>só por onde ela passou</b> — dá pra cortar um traço no meio.</li>
+    <li>Imagem, texto, áudio e formas agrupadas <b>não são apagados</b> por ela. Errou? <b>↶</b> (ou Ctrl+Z) desfaz.</li>
+  </ul>
+
+  <div class="dica">
+    <b>💡 Roda do mouse:</b> sem apertar nada, ela <b>move a tela</b> pra cima/baixo e pros lados.
+    Apertando <b>Ctrl + rodinha</b> ela dá <b>zoom</b>. O botão <b>⌂ Ajustar</b> volta a encaixar tudo na tela.
+    O botão <b>📐 A4</b> liga e desliga uma <b>guia do tamanho do papel A4 em paisagem</b> (297 × 210 mm)
+    — é só referência pra comparar o tamanho dos objetos. <b>Não corta nada</b>: o que estiver fora
+    continua na lousa e no PDF. A guia já <b>nasce ligada em todo documento e página nova</b>, desenhada
+    com uma <b>linha tracejada cinza bem fraquinha</b> (o interior fica branco, sem cor). Se ela não couber
+    na tela, a vista <b>encaixa sozinha</b> nela. <b>Arraste pela borda</b> (➤) pra posicionar, e clique no
+    botão de novo pra esconder.
+  </div>
+</div>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<div class="pagina">
+  <h2>4. Escrevendo texto</h2>
+
+  <div class="passo"><div class="n">1</div><div>Escolha a ferramenta <b>🔤 Texto</b> na paleta.</div></div>
+  <div class="passo"><div class="n">2</div><div>Clique no lugar onde quer escrever. Aparece uma caixa com borda azul — digite normalmente.</div></div>
+  <div class="passo"><div class="n">3</div><div>É só clicar fora pra confirmar (ou <b>Shift+Enter</b>).</div></div>
+
+  <p>Detalhes que facilitam a vida:</p>
+  <ul>
+    <li><b>Enter pula linha, Tab indenta</b> (como no OpenBoard). <b>Shift+Enter</b> ou <b>Esc</b> fecha a caixa.</li>
+    <li><b>A caixa não some se você não digitar nada:</b> fica com contorno cinza tracejado, pra digitar depois.</li>
+    <li><b>Dê dois cliques</b> em cima de um texto (com a ferramenta Texto) pra editar depois.</li>
+    <li><b>Tamanho da caixa:</b> selecione o texto com a ➤ e puxe as bolinhas.
+    Puxando <b>de lado</b>, a caixa alarga e o <b>texto se reacomoda</b> em mais linhas;
+    puxando <b>pra baixo ou pro canto</b>, a <b>letra aumenta ou diminui</b>. O tamanho fica guardado.</li>
+    <li><b>Tamanho, negrito, itálico e sublinhado:</b> tudo na <b>barra em cima da caixa de texto</b> —
+    <b>A− / número / A+</b> e <b>N / I / S</b>. Sem seleção muda a caixa inteira; com uma palavra
+    selecionada, muda <b>só ela</b>.</li>
+    <li><b>Clicando no número</b> abre a <b>lista de tamanhos</b> (6, 12, 18, 20, 28, 40, 60, 80) — escolhe de uma vez.
+    E a <b>seleção não some</b>: dá pra clicar em A+/A−, N, I ou S quantas vezes quiser sem marcar a palavra de novo.</li>
+    <li><b>Cor do texto:</b> com o texto selecionado, clique numa cor da barra de cima — muda na hora.</li>
+    <li>Vários textos de uma vez? Selecione todos (arraste um retângulo em volta) e mude cor/tamanho que muda em todos.</li>
+    <li>Selecione e arraste pra <b>mover</b> o texto de lugar.</li>
+    <li><b>Estilo só numa palavra:</b> dê dois cliques no texto, <b>selecione a palavra</b> e clique numa cor,
+    em <b>N / I / S</b> ou no <b>A+ / A−</b> — <b>só ela</b> muda (várias cores e tamanhos no mesmo texto!).</li>
+    <li><b>Quebra de linha automática (como o bloco de notas):</b> o texto quebra sozinho quando chega
+    no fim da caixa — <b>sem precisar apertar Enter</b>. E se você <b>arredondar a caixa</b> (puxando as
+    bolinhas com a ➤), o texto se reacomoda nas novas linhas.</li>
+  </ul>
+
+  <div class="aviso">
+    <b>⚠️ O tracejado cinza das caixas vazias é só pra você ver na tela.</b>
+    Ele <b>não aparece</b> no PDF, nas miniaturas nem na imagem que você exportar.
+  </div>
+
+  <h2>5. Páginas</h2>
+
+  <p>Aula com mais de um exercício? Cada página é uma tela em branco que você troca quando quiser.</p>
+
+  <table>
+    <tr><th style="width:190px">O que fazer</th><th>Como</th></tr>
+    <tr><td>Ver as páginas</td><td>Clique em <b>▤ Páginas</b> (etiqueta na borda direita). Abre a lista de miniaturas.</td></tr>
+    <tr><td>Criar página nova</td><td><b>➕</b> na barra de cima, ou <b>＋</b> no fim da lista de miniaturas.</td></tr>
+    <tr><td>Duplicar a página atual</td><td><b>⧉</b> (útil pra repetir o modelo do exercício).</td></tr>
+    <tr><td>Trocar de página</td><td><b>‹ ›</b> na barra de cima, ou clique na miniatura.</td></tr>
+    <tr><td>Apagar a página inteira</td><td>Clique na miniatura pra selecionar e aperte <b>Delete</b> — ou use <b>🗑️</b> na barra de cima.</td></tr>
+    <tr><td>Reordenar as páginas</td><td><b>Arraste a miniatura</b> pra cima ou pra baixo. Uma barrinha verde mostra onde ela vai cair.</td></tr>
+    <tr><td>Apagar só o que está na página</td><td><b>🧹 Limpar página</b> (barra de baixo).</td></tr>
+  </table>
+
+  <div class="dica">
+    <b>💡 Exemplo:</b> suas páginas estão <b>A · B · C · D · E</b> e você quer o <b>E</b> logo depois do <b>A</b>.
+    Segure a miniatura do E, arraste até em cima da A e solte na metade de baixo → fica <b>A · E · B · C · D</b>.
+    Depois clique na miniatura do D e aperte <b>Delete</b> → <b>A · E · B · C</b>.
+  </div>
+</div>
+
+<!-- ============================ PÁGINA 4 ============================ -->
+<div class="pagina">
+  <h2>6. Salvar, abrir e compartilhar</h2>
+
+  <h3>Os botões da barra de baixo</h3>
+  <table>
+    <tr><th style="width:150px">Botão</th><th>O que faz</th></tr>
+    <tr><td>💾 Salvar</td><td>Grava o trabalho. Na primeira vez o Chrome pede <b>Permitir</b> pra acessar a pasta que você escolher nas ⚙️ Configurações.</td></tr>
+    <tr><td>📋 Salvar como</td><td>Abre a janela do Windows pra você escolher <b>onde</b> e <b>com que nome</b> salvar. É o melhor jeito de criar uma cópia de segurança.</td></tr>
+    <tr><td>📂 Abrir</td><td>Escolhe um arquivo <b>.json</b> da Lousa pra continuar de onde parou.</td></tr>
+    <tr><td>📥 Importar páginas</td><td>Traz <b>algumas páginas</b> de outra aula salva pra dentro da aula aberta agora (seção 9).</td></tr>
+    <tr><td>📄 Novo</td><td>Começa tudo zerado. Antes de apagar, ele avisa: <b>“Você já salvou o seu trabalho?”</b></td></tr>
+    <tr><td>📄 PDF</td><td>Transforma <b>todas as páginas</b> em um arquivo PDF (bom pra mandar por WhatsApp/e-mail).</td></tr>
+    <tr><td>🧹 Limpar página</td><td>Apaga todo o conteúdo da página atual (pede confirmação).</td></tr>
+    <tr><td>⚙️</td><td>Configurações: escolher a pasta onde o Salvar grava os arquivos.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <b>⚠️ Salvamento automático ≠ arquivo salvo.</b><br>
+    Enquanto você trabalha, a Lousa guarda uma cópia de segurança dentro do navegador (por isso ela
+    “lembra” do que você fez ao reabrir). Mas essa cópia fica <b>naquele computador e naquele navegador</b>.
+    Pra ter um arquivo de verdade, clique em <b>💾 Salvar</b> ou <b>📋 Salvar como</b> no fim da aula.
+  </div>
+
+  <div class="dica">
+    <b>💡 O “✓ salvo” da barra de baixo</b> mostra que a Lousa guardou seu trabalho sozinha.
+    <ul>
+      <li><b>✓ salvo 15:32</b> — tudo certo, pode continuar.</li>
+      <li><b>Aula grande?</b> Aulas com muitas fotos passam do limite do navegador. Quando isso
+      acontece aparece um aviso dizendo <b>“Projeto grande demais pro navegador — salvei no banco interno”</b>.
+      É normal: a Lousa guarda esse trabalho num banco interno do próprio navegador (que aguenta muito
+      mais) e ele volta certinho quando você reabre a Lousa.</li>
+    </ul>
+  </div>
+
+  <h3>Dando aula com tela compartilhada (Zoom, Meet, Teams)</h3>
+  <ul>
+    <li>Abra a Lousa numa aba do Chrome e compartilhe <b>essa aba</b> com os alunos —
+    assim eles veem a lousa e <b>ouvem o áudio</b> dos botões 🔊 também.</li>
+    <li>Não precisa deixar a lousa em tela cheia: ela continua funcionando em qualquer tamanho de janela.</li>
+  </ul>
+
+  <h3>Puxar imagem e áudio pro computador</h3>  <ul>
+    <li><b>Arraste uma foto</b> do Explorador de Arquivos e solte em cima da lousa — ela aparece no ponto onde você soltou.</li>
+    <li>Idem com arquivos <b>.mp3</b>: vira um botão de áudio.</li>
+    <li>Também dá pra usar os botões <b>🖼️ Imagem</b> e <b>🔊 Som</b> da paleta.</li>
+  </ul>
+
+  <div class="dica">
+    <b>💡 Player de áudio:</b> o botão azul de som tem uma <b>barrinha embaixo</b> mostrando o progresso
+    (e uma bolinha branca marcando onde você está). <b>Clique na barrinha</b> para pular para aquele ponto
+    do áudio — avança ou retrocede do mesmo jeito. Também dá para <b>arrastar o mouse</b> na barrinha
+    para ir passando até onde quiser. E o <b>pause não volta pro começo</b>: dá pra continuar de onde parou.
+  </div>
+</div>
+
+<!-- ============================ PÁGINA 5 ============================ -->
+<div class="pagina">
+  <h2>7. Atalhos de teclado</h2>
+  <table>
+    <tr><td class="k">Ctrl + Z</td><td>Desfazer (corrige o último passo)</td></tr>
+    <tr><td class="k">Ctrl + Y</td><td>Refazer (volta o que você desfez)</td></tr>
+    <tr><td class="k">Ctrl + C</td><td>Copiar o que está selecionado (funciona até entre páginas diferentes)</td></tr>
+    <tr><td class="k">Ctrl + X</td><td>Recortar</td></tr>
+    <tr><td class="k">Ctrl + V</td><td>Colar: item copiado na lousa, recorte do Windows, Print Screen ou texto de outro programa</td></tr>
+    <tr><td class="k">Ctrl + A</td><td>Selecionar tudo da página</td></tr>
+    <tr><td class="k">Delete</td><td>Apaga o que está selecionado. Com a aba <b>▤ Páginas</b> aberta e nada selecionado, apaga a página inteira.</td></tr>
+    <tr><td class="k">Enter</td><td>Dentro da caixa de texto: pula linha (Shift+Enter fecha a caixa)</td></tr>
+    <tr><td class="k">Tab</td><td>Dentro da caixa de texto: indenta (4 espaços), sem mudar de campo</td></tr>
+    <tr><td class="k">Esc</td><td>Fecha a caixa de texto (guardando o que você escreveu)</td></tr>
+    <tr><td class="k">Ctrl + rodinha</td><td>Zoom na lousa</td></tr>
+  </table>
+
+  <div class="dica">
+    <b>💡 Copiar e colar (agora com distinção):</b> a Lousa sabe o que está na área de transferência
+    do Windows, então o <b>Ctrl + V</b> faz a coisa certa:
+    <ul>
+      <li>Você copiou um <b>objeto da lousa</b> (com a seta ➤) → cola o <b>objeto</b>, até em outra página.</li>
+      <li>Você recortou uma <b>imagem fora</b> (Win + Shift + S, Print Screen) → cola a <b>imagem</b>.</li>
+      <li>Você copiou um <b>texto</b> de outro programa ou da internet → cola o <b>texto</b> na lousa.</li>
+    </ul>
+    E se você copiar um <b>texto da lousa</b>, esse texto vai para a área de transferência normal —
+    dá pra mandar direto no WhatsApp.
+  </div>
+
+  <div class="dica">
+    <b>💡 Resumo rápido pra não perder trabalho:</b> trabalhe à vontade, e no fim da aula clique
+    <b>📋 Salvar como</b> → escolha a pasta e o nome → guarde o arquivo <b>.json</b>.
+    Na próxima vez, <b>📂 Abrir</b> e escolha esse arquivo.
+  </div>
+
+  <h2 id="sec8">8. Utilitários para a aula</h2>
+
+  <p>Na aba <b>🎲 Utilitários</b> (no lado direito) tem quatro utilitários — arraste pra lousa.</p>
+
+  <table>
+    <tr><th style="width:70px">Ícone</th><th style="width:150px">Utilitário</th><th>Como usar</th></tr>
+    <tr><td>⏱️</td><td>Cronômetro</td><td>Relógio digital. Botões: <b>▶</b> iniciar, <b>■</b> parar
+    (guarda o tempo parado) e <b>↺</b> zerar. Clicar no visor também liga e desliga.</td></tr>
+    <tr><td>🎲</td><td>Dados</td><td>Ao colocar, você escolhe <b>1, 2 ou 3 dados</b>.
+    Aperte o botão azul <b>🎲 ROLAR</b> (ou clique nos dados) — cada dado mostra de 1 a 6.</td></tr>
+    <tr><td>🎯</td><td>Tabuleiro</td><td>Escolha o <b>caminho</b> (curto 10, médio 18,
+    longo 28 casas) e quantos <b>peões</b>. As casas ficam <b>vazias</b> (você escreve em cima);
+    o caminho começa no <b>Início</b> e termina no <b>Fim</b> e nunca se amontoa.
+    Clique pra gerar outro caminho e <b>arraste os peões</b>.</td></tr>
+    <tr><td>🧩</td><td>Lógica</td><td>Pergunta <b>quantas categorias</b> e <b>quantos itens</b> por
+    categoria. Sai em <b>escada</b>: cada par de categorias aparece uma vez (os que não servem ficam
+    <b>vazio</b>). Itens de cima <b>verticais</b>; o mesmo item aparece na coluna e na linha — renomear
+    num lado renomeia no outro. Marque: <b>X</b>, <b>○</b> ou <b>?</b>.</td></tr>
+  </table>
+
+  <p class="dica" style="font-size:9.5pt">💡 Com a setinha ➤ eles só são selecionados; pra usar, clique com a caneta.</p>
+
+</div>
+
+<!-- ============================ PÁGINA: GAVETA E IMPORTAR ============================ -->
+<div class="pagina">
+  <h2>9. Levar páginas de uma aula pra outra</h2>
+
+  <p>O aluno fez uma pergunta e você já tem a explicação pronta em outra aula? Tem dois jeitos de trazer.</p>
+
+  <h3>📥 Importar de outra aula (para o caso de hoje)</h3>
+  <ol>
+    <li>Clique em <b>📥 Importar páginas</b> (barra de baixo) — ou em <b>📥 Importar de outra aula</b> dentro da aba ⭐ Gaveta.</li>
+    <li>Escolha o arquivo <b>.json</b> da aula antiga. A janela já abre na sua pasta padrão.</li>
+    <li>Aparecem as <b>miniaturas</b> de todas as páginas. Clique nas que você quer: elas ficam com <b>borda verde</b> e um ✓.
+    Use <b>✔ Marcar todas</b> se quiser a aula inteira.</li>
+    <li>Clique em <b>📥 Inserir na aula</b>. As páginas entram <b>logo depois da página em que você está</b>, na mesma ordem.</li>
+  </ol>
+  <p>A aula antiga <b>não muda nada</b>: você leva uma cópia.</p>
+
+  <h3>⭐ A Gaveta (para as explicações que você usa sempre)</h3>
+  <table>
+    <tr><th style="width:190px">O que fazer</th><th>Como</th></tr>
+    <tr><td>Guardar uma página</td><td>Abra a aba <b>⭐ Gaveta</b> e clique em <b>⭐ Guardar esta página</b>. Dê um nome (ex.: “Present Perfect – explicação”).
+    Ou, na aba <b>▤ Páginas</b>, passe o mouse na miniatura e clique na <b>estrelinha ⭐</b>.</td></tr>
+    <tr><td>Guardar páginas de uma aula antiga</td><td>Em <b>📥 Importar</b>, marque as páginas e clique em <b>⭐ Guardar na gaveta</b>.</td></tr>
+    <tr><td>Usar na aula</td><td>Abra a <b>⭐ Gaveta</b> e <b>clique na página</b>. Ela entra logo depois da página atual.</td></tr>
+    <tr><td>Achar rápido</td><td>Digite no campo <b>🔎 Procurar</b>: ele procura no <b>nome</b> e nos <b>textos escritos</b> na página.</td></tr>
+    <tr><td>Renomear ou tirar</td><td>Passe o mouse na página da gaveta: <b>✏️</b> muda o nome, <b>🗑️</b> tira da gaveta.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <b>⚠️ Onde a gaveta fica guardada.</b><br>
+    A gaveta fica dentro do <b>Chrome deste computador</b> (e, se você tem pasta padrão, a Lousa também grava uma cópia
+    chamada <b>gaveta-lousa.json</b> nela). De vez em quando clique em <b>💾 Backup</b> (no fim da aba ⭐ Gaveta).
+    Se trocar de computador ou limpar o navegador, use <b>📂 Restaurar</b> e escolha esse arquivo.
+  </div>
+
+  <div class="fim">Manual da Lousa — ferramenta gratuita, feita por um professor para professores 🤝</div>
+</div>
+
+</body>
+</html>

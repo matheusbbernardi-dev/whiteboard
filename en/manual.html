@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lousa — Quick manual</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1f2937; font-size: 10.5pt; line-height: 1.42; margin: 0;
+  }
+  .capa { text-align: center; padding-top: 24px; }
+  .capa h1 { font-size: 30pt; margin: 0 0 6px; color: #1f2937; letter-spacing: -1px; }
+  .capa .sub { font-size: 13pt; color: #2563eb; margin-bottom: 4px; }
+  .capa .frase { color: #6b7280; font-size: 10.5pt; margin-top: 8px; }
+  .capa .lousaMini {
+    display: inline-block; margin-top: 18px; background: #1f2937; color: #e5e7eb;
+    border-radius: 12px; padding: 12px 22px; font-size: 11pt; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  h2 {
+    font-size: 14pt; margin: 0 0 8px; padding-bottom: 5px;
+    border-bottom: 3px solid #2563eb; color: #111827;
+  }
+  h3 { font-size: 11.5pt; margin: 11px 0 4px; color: #1f2937; }
+  p { margin: 5px 0; }
+  ul { margin: 5px 0; padding-left: 18px; }
+  li { margin: 3px 0; }
+  b { color: #111827; }
+  .pagina { page-break-after: always; }
+  .pagina:last-child { page-break-after: auto; }
+
+  /* caixinhas que imitam a interface */
+  .barra {
+    background: #1f2937; border-radius: 8px; padding: 6px 9px; margin: 7px 0;
+    color: #e5e7eb; font-size: 9.5pt; display: flex; flex-wrap: wrap; gap: 5px; align-items: center;
+  }
+  .barra .b { background: #374151; border: 1px solid #4b5563; border-radius: 5px; padding: 1px 6px; }
+  .barra .rot { color: #9ca3af; font-size: 9pt; margin-right: 3px; }
+  .paleta {
+    background: #1f2937; border-radius: 8px; padding: 7px; display: inline-block;
+    color: #e5e7eb; font-size: 9.5pt; margin: 5px 0;
+  }
+  .paleta .b { background: #374151; border: 1px solid #4b5563; border-radius: 5px; padding: 1px 6px; margin: 2px; display: inline-block; }
+
+  .aviso {
+    background: #fef3c7; border-left: 5px solid #f59e0b; padding: 7px 11px;
+    border-radius: 0 6px 6px 0; margin: 9px 0; font-size: 10pt;
+  }
+  .dica {
+    background: #eff6ff; border-left: 5px solid #2563eb; padding: 7px 11px;
+    border-radius: 0 6px 6px 0; margin: 9px 0; font-size: 10pt;
+  }
+  .passo { display: flex; gap: 8px; margin: 6px 0; align-items: flex-start; }
+  .passo .n {
+    flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: #2563eb;
+    color: #fff; font-size: 10pt; font-weight: bold; text-align: center; line-height: 20px; margin-top: 1px;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 7px 0; font-size: 9.8pt; }
+  th, td { border: 1px solid #d1d5db; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #1f2937; color: #fff; font-size: 9.5pt; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  td.k { font-weight: bold; white-space: nowrap; color: #2563eb; }
+  .duas { display: flex; gap: 14px; }
+  .duas > div { flex: 1; }
+  #sec8 table { font-size: 9.2pt; }
+  #sec8 th, #sec8 td { padding: 3px 6px; }  .nav { background:#1f2937; padding:8px 14px; font-size:11pt; }
+  .nav a { color:#93c5fd; margin-right:16px; text-decoration:none; }
+  @media screen { body { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; } .pagina { border-bottom: 1px dashed #d1d5db; padding-bottom: 20px; margin-bottom: 20px; } }
+  @media print { .nav { display:none; } }
+  .fim { text-align: center; color: #9ca3af; font-size: 9pt; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="nav"><a href="../index.html">← Home</a><a href="index.html">✒️ Open Lousa</a><a href="Lousa-Manual.pdf">📄 PDF manual</a><a href="../pt/manual.html">🇧🇷 Português</a></div>
+
+<!-- ============================ PAGE 1 ============================ -->
+<div class="pagina">
+  <div class="capa">
+    <h1>Lousa</h1>
+    <div class="sub">Quick manual</div>
+    <div class="frase">How to use the digital whiteboard that runs right in your browser</div>
+    <div class="lousaMini">✒️ pen &nbsp;·&nbsp; 🧽 eraser &nbsp;·&nbsp; 🔤 text &nbsp;·&nbsp; 📄 pages &nbsp;·&nbsp; 🔊 audio</div>
+  </div>
+
+  <div style="margin-top:40px">
+    <h2>1. What it is and how to open it</h2>
+
+    <p>Lousa (Portuguese for “board”) is a <b>free</b> digital whiteboard that runs right in your browser.
+    <b>Nothing to install and no account to create</b>, and everything you do is stored <b>only on your computer</b>
+    — nobody else sees your material.</p>
+
+    <div class="passo"><div class="n">1</div><div>Open the Lousa link in <b>Google Chrome</b> or <b>Microsoft Edge</b>
+    (that is where everything works, including saving straight to a folder).</div></div>
+    <div class="passo"><div class="n">2</div><div><b>Bookmark</b> the page (Ctrl+D) so you can find it quickly next class.</div></div>
+    <div class="passo"><div class="n">3</div><div>Done: the board opens blank (or with what you were working on, because it remembers your last work).</div></div>
+
+    <div class="dica">
+      <b>💡 Want to use it offline?</b> On the home page, click <b>⬇️ Download</b> and keep the file
+      <b>lousa.html</b> on your computer. Then just <b>double-click</b> it (if Windows asks, choose Chrome).
+      The downloaded copy and the online link keep their automatic saves <b>separately</b> — to move a lesson
+      from one to the other, use <b>💾 Save</b> in one and <b>📂 Open</b> in the other.
+    </div>
+
+    <div class="aviso">
+      <b>⚠️ Important — always save your work.</b><br>
+      Lousa keeps a backup copy inside the browser of the computer you are using,
+      but that copy stays <b>only in this browser, on this computer</b> (and is gone if you clear the browser data).
+      To really keep your work (and take it to another computer), use <b>💾 Save</b> or <b>📋 Save as</b>
+      and keep the <b>.json</b> file it creates.
+    </div>
+
+    <h2>2. The screen</h2>
+
+    <p><b>Top bar</b> — colors, 3 stroke widths, undo and pages:</p>
+    <div class="barra">
+      <span class="b">🛠️ Tools ▾</span>
+      <span class="rot">colors</span>
+      <span class="b">⚫</span><span class="b">🔴</span><span class="b">🔵</span><span class="b">🟢</span>
+      <span class="rot">Stroke</span><span class="b">▂</span><span class="b">▄</span><span class="b">▬</span>
+      <span class="b">↶</span><span class="b">↷</span>
+      <span class="b">‹</span><span class="b">Page 1 of 1</span><span class="b">›</span><span class="b">➕</span><span class="b">⧉</span><span class="b">🗑️</span>
+    </div>
+
+    <p><b>Bottom bar</b> — zoom and files:</p>
+    <div class="barra">
+      <span class="b">🧹 Clear page</span>
+      <span class="b">🔍−</span><span class="b">100%</span><span class="b">🔍+</span><span class="b">⌂ Fit</span><span class="b">📐 A4</span>
+      <span style="flex:1"></span>
+      <span class="b">⚙️</span><span class="b">📄 New</span><span class="b">📂 Open</span>
+      <span class="b">💾 Save</span><span class="b">📋 Save as</span><span class="b">📄 PDF</span>
+    </div>
+
+    <p style="font-size:9.6pt;color:#6b7280;margin:6px 0">💡 The board background is <b>very light gray</b> (easy on the eyes);
+    in the <b>PDF</b>, thumbnails and captures it is <b>white</b>.</p>
+
+    <p><b>Floating palette</b> (it starts <b>horizontal, at the bottom of the screen</b> — drag it by the <b>⋮⋮</b> to put it
+    wherever you like, and click <b>⇅</b> to make it vertical, on the left side):</p>
+    <div class="paleta">
+      <span class="b">⋮⋮</span><span class="b">⇅</span>
+      <span class="b">➤</span><span class="b">🖐️</span><span class="b">✒️</span><span class="b">🖍️</span><span class="b">📏</span>
+      <span class="b">🧽</span><span class="b">🔤</span><span class="b">📷</span><span class="b">🔗</span><span class="b">⛓️</span>
+    </div>
+
+    <div class="dica">
+      <b>💡 Two positions:</b> the palette can lie <b>flat at the bottom</b> (default) or <b>stand on the left side</b> —
+      just click the <b>⇅</b> button to flip it. Lousa <b>remembers</b> where you left it,
+      so next time it opens the same way.
+    </div>
+
+    <p><b>Pages tab</b>: the <b>▤ Pages</b> label on the right edge of the screen.</p>
+    <p><b>Class tools tab</b>: the <b>🎲 Class tools</b> label, <b>below</b> the Pages one —
+    that is where the <b>stopwatch</b>, <b>dice</b> and <b>board game</b> come from (section 8).</p>
+    <p><b>Drawer</b>: the <b>⭐ Drawer</b> label, below Class tools — pages you saved
+    to use in any lesson (section 9).</p>
+  </div>
+</div>
+
+<!-- ============================ PAGE 2 ============================ -->
+<div class="pagina">
+  <h2>3. Drawing</h2>
+
+  <h3>Choosing a tool</h3>
+  <p>Click an icon on the palette (or <b>🛠️ Tools ▾</b> in the top bar) and start drawing
+  by dragging the mouse on the board.</p>
+
+  <table>
+    <tr><th style="width:70px">Icon</th><th style="width:150px">Tool</th><th>What it does</th></tr>
+    <tr><td>✒️</td><td>Pen</td><td>Thin, dark stroke for writing and drawing.</td></tr>
+    <tr><td>✏️</td><td>Pencil</td><td>A lighter stroke (it is in <b>Tools ▾</b>).</td></tr>
+    <tr><td>🖍️</td><td>Highlighter</td><td>Thick, transparent stroke to highlight a word.</td></tr>
+    <tr><td>📏</td><td>Line</td><td>Straight line: click the starting point and drag to the end.</td></tr>
+    <tr><td>🔤</td><td>Text</td><td>Click and type on the board. When you click outside, Lousa goes back to the arrow ➤ by itself (so you don't create another box by accident). To write another text, click here again.</td></tr>
+    <tr><td>🧽</td><td>Eraser</td><td>Erases <b>only pen, pencil, highlighter and line strokes</b> — images, texts and audio stay untouched.</td></tr>
+    <tr><td>➤</td><td>Select</td><td>Click an object to select it; drag to move it; pull the little “dots” on the corners to resize.</td></tr>
+    <tr><td>🖐️</td><td>Hand</td><td>Drags the screen (moves the board up, down and sideways).</td></tr>
+    <tr><td>🖼️</td><td>Image</td><td>Click and pick a picture from your computer; it appears on the board.</td></tr>
+    <tr><td>🔊</td><td>Sound</td><td>Click and pick an .mp3 file; a small audio button appears on the page — click it to play. <b>Pause does not go back to the start</b>: you can continue where you stopped.</td></tr>
+    <tr><td>🔍</td><td>Magnifier</td><td>Move the mouse and see what is underneath, enlarged.</td></tr>
+    <tr><td>🔷</td><td>Shapes</td><td>Opens the <b>shapes</b> (square, triangle, diamond, star, circle, hexagon and bubbles). The shape comes in the color you chose — drag and resize it.</td></tr>
+    <tr><td>📷</td><td>Capture</td><td>Drag a rectangle to cut out that part. The capture goes onto the board at the <b>same size</b> you took.</td></tr>
+    <tr><td>🔗 ⛓️</td><td>Group / ungroup</td><td>Joins several selected objects into one (and back).</td></tr>
+  </table>
+
+  <h3>Color and stroke width</h3>
+  <ul>
+    <li>The <b>color dots</b> choose the color (the small square is for any other color) and the
+    <b>3 Stroke buttons</b> make the stroke <b>thin, medium or thick</b> — one click is enough.</li>
+    <li><b>Tip:</b> select an object with ➤ and change color/width — it changes right away. <b>Color only affects what is selected</b>; switching tools and picking a color applies to what you <b>draw next</b>.</li>
+  </ul>
+
+  <h3>The eraser</h3>
+  <ul>
+    <li>It erases <b>only hand-made strokes</b> (pen, pencil, highlighter and line) and <b>only where it passes</b> — you can cut a stroke in half.</li>
+    <li>Images, text, audio and grouped shapes are <b>not erased</b> by it. Made a mistake? <b>↶</b> (or Ctrl+Z) undoes it.</li>
+  </ul>
+
+  <div class="dica">
+    <b>💡 Mouse wheel:</b> on its own it <b>moves the screen</b> up/down and sideways.
+    Holding <b>Ctrl + wheel</b> it <b>zooms</b>. The <b>⌂ Fit</b> button fits everything back on the screen.
+    The <b>📐 A4</b> button turns on and off a <b>guide the size of an A4 sheet in landscape</b> (297 × 210 mm)
+    — it is only a reference to compare the size of objects. <b>It does not cut anything</b>: whatever is outside
+    stays on the board and in the PDF. The guide is <b>on by default in every new document and page</b>, drawn
+    as a <b>very faint dashed gray line</b> (the inside stays white). If it does not fit
+    on the screen, the view <b>adjusts itself</b> to it. <b>Drag its edge</b> (➤) to position it, and click the
+    button again to hide it.
+  </div>
+</div>
+
+<!-- ============================ PAGE 3 ============================ -->
+<div class="pagina">
+  <h2>4. Writing text</h2>
+
+  <div class="passo"><div class="n">1</div><div>Choose the <b>🔤 Text</b> tool on the palette.</div></div>
+  <div class="passo"><div class="n">2</div><div>Click where you want to write. A box with a blue border appears — type normally.</div></div>
+  <div class="passo"><div class="n">3</div><div>Just click outside to confirm (or press <b>Shift+Enter</b>).</div></div>
+
+  <p>Details that make life easier:</p>
+  <ul>
+    <li><b>Enter starts a new line, Tab indents.</b> <b>Shift+Enter</b> or <b>Esc</b> closes the box.</li>
+    <li><b>The box does not disappear if you type nothing:</b> it keeps a dashed gray outline so you can type later.</li>
+    <li><b>Double-click</b> a text (with the Text tool) to edit it later.</li>
+    <li><b>Box size:</b> select the text with ➤ and pull the dots.
+    Pulling <b>sideways</b> makes the box wider and the <b>text rearranges</b> into more lines;
+    pulling <b>down or from the corner</b> makes the <b>letters bigger or smaller</b>. The size is saved.</li>
+    <li><b>Size, bold, italic and underline:</b> everything is on the <b>bar above the text box</b> —
+    <b>A− / number / A+</b> and <b>B / I / U</b>. With nothing selected it changes the whole box; with a word
+    selected, it changes <b>only that word</b>.</li>
+    <li><b>Clicking the number</b> opens the <b>size list</b> (6, 12, 18, 20, 28, 40, 60, 80) — pick one at once.
+    And the <b>selection stays</b>: you can click A+/A−, B, I or U as many times as you want without selecting the word again.</li>
+    <li><b>Text color:</b> with the text selected, click a color in the top bar — it changes right away.</li>
+    <li>Several texts at once? Select them all (drag a rectangle around them) and change color/size for all of them.</li>
+    <li>Select and drag to <b>move</b> the text.</li>
+    <li><b>Style for just one word:</b> double-click the text, <b>select the word</b> and click a color,
+    <b>B / I / U</b> or <b>A+ / A−</b> — <b>only that word</b> changes (several colors and sizes in the same text!).</li>
+    <li><b>Automatic line wrap (like Notepad):</b> the text wraps by itself when it reaches
+    the end of the box — <b>no need to press Enter</b>. And if you <b>resize the box</b> (pulling the
+    dots with ➤), the text rearranges into the new lines.</li>
+  </ul>
+
+  <div class="aviso">
+    <b>⚠️ The dashed gray outline of empty boxes is only for you to see on the screen.</b>
+    It <b>does not appear</b> in the PDF, the thumbnails or any image you export.
+  </div>
+
+  <h2>5. Pages</h2>
+
+  <p>A lesson with more than one exercise? Each page is a blank screen you switch to whenever you want.</p>
+
+  <table>
+    <tr><th style="width:190px">What to do</th><th>How</th></tr>
+    <tr><td>See the pages</td><td>Click <b>▤ Pages</b> (label on the right edge). The list of thumbnails opens.</td></tr>
+    <tr><td>Create a new page</td><td><b>➕</b> in the top bar, or <b>＋</b> at the end of the thumbnail list.</td></tr>
+    <tr><td>Duplicate the current page</td><td><b>⧉</b> (handy to repeat an exercise template).</td></tr>
+    <tr><td>Change page</td><td><b>‹ ›</b> in the top bar, or click the thumbnail.</td></tr>
+    <tr><td>Delete the whole page</td><td>Click the thumbnail to select it and press <b>Delete</b> — or use <b>🗑️</b> in the top bar.</td></tr>
+    <tr><td>Reorder pages</td><td><b>Drag the thumbnail</b> up or down. A small green bar shows where it will land.</td></tr>
+    <tr><td>Erase only what is on the page</td><td><b>🧹 Clear page</b> (bottom bar).</td></tr>
+  </table>
+
+  <div class="dica">
+    <b>💡 Example:</b> your pages are <b>A · B · C · D · E</b> and you want <b>E</b> right after <b>A</b>.
+    Hold the E thumbnail, drag it over A and drop it on the lower half → it becomes <b>A · E · B · C · D</b>.
+    Then click the D thumbnail and press <b>Delete</b> → <b>A · E · B · C</b>.
+  </div>
+</div>
+
+<!-- ============================ PAGE 4 ============================ -->
+<div class="pagina">
+  <h2>6. Save, open and share</h2>
+
+  <h3>The bottom bar buttons</h3>
+  <table>
+    <tr><th style="width:150px">Button</th><th>What it does</th></tr>
+    <tr><td>💾 Save</td><td>Saves your work. The first time, Chrome asks you to <b>Allow</b> access to the folder you chose in ⚙️ Settings.</td></tr>
+    <tr><td>📋 Save as</td><td>Opens your computer's save window so you choose <b>where</b> and <b>under which name</b> to save. It is the best way to make a backup copy.</td></tr>
+    <tr><td>📂 Open</td><td>Pick a Lousa <b>.json</b> file to continue where you left off.</td></tr>
+    <tr><td>📥 Import pages</td><td>Brings <b>some pages</b> from another saved lesson into the lesson open now (section 9).</td></tr>
+    <tr><td>📄 New</td><td>Starts from scratch. Before erasing, it asks: <b>“Have you saved your work?”</b></td></tr>
+    <tr><td>📄 PDF</td><td>Turns <b>all pages</b> into a PDF file (good for sending by WhatsApp/email).</td></tr>
+    <tr><td>🧹 Clear page</td><td>Erases everything on the current page (asks for confirmation).</td></tr>
+    <tr><td>⚙️</td><td>Settings: choose the folder where Save writes your files.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <b>⚠️ Automatic save ≠ saved file.</b><br>
+    While you work, Lousa keeps a backup copy inside the browser (that is why it
+    “remembers” what you did when you reopen it). But that copy stays <b>on that computer and in that browser</b>.
+    To have a real file, click <b>💾 Save</b> or <b>📋 Save as</b> at the end of the class.
+  </div>
+
+  <div class="dica">
+    <b>💡 The “✓ saved” in the bottom bar</b> shows that Lousa saved your work by itself.
+    <ul>
+      <li><b>✓ saved 15:32</b> — all good, carry on.</li>
+      <li><b>Big lesson?</b> Lessons with lots of pictures go over the browser's limit. When that
+      happens you see a message saying <b>“Project too big for the browser — saved in the internal storage”</b>.
+      That is normal: Lousa keeps that work in the browser's own internal storage (which holds much
+      more) and it comes back just fine when you reopen Lousa.</li>
+    </ul>
+  </div>
+
+  <h3>Teaching with screen sharing (Zoom, Meet, Teams)</h3>
+  <ul>
+    <li>Open Lousa in a Chrome tab and share <b>that tab</b> with your students —
+    that way they see the board and also <b>hear the audio</b> from the 🔊 buttons.</li>
+    <li>No need for full screen: it works at any window size.</li>
+  </ul>
+
+  <h3>Bringing images and audio from your computer</h3>
+  <ul>
+    <li><b>Drag a picture</b> from File Explorer and drop it on the board — it appears where you dropped it.</li>
+    <li>Same with <b>.mp3</b> files: they become an audio button.</li>
+    <li>You can also use the <b>🖼️ Image</b> and <b>🔊 Sound</b> buttons.</li>
+  </ul>
+
+  <div class="dica">
+    <b>💡 Audio player:</b> the blue sound button has a <b>small bar underneath</b> showing the progress
+    (and a white dot marking where you are). <b>Click the bar</b> to jump to that point
+    of the audio — forward or back. You can also <b>drag the mouse</b> along the bar
+    to scrub to wherever you want. And <b>pause does not go back to the start</b>: you can continue where you stopped.
+  </div>
+</div>
+
+<!-- ============================ PAGE 5 ============================ -->
+<div class="pagina">
+  <h2>7. Keyboard shortcuts</h2>
+  <table>
+    <tr><td class="k">Ctrl + Z</td><td>Undo (fixes the last step)</td></tr>
+    <tr><td class="k">Ctrl + Y</td><td>Redo (brings back what you undid)</td></tr>
+    <tr><td class="k">Ctrl + C</td><td>Copy what is selected (works even between different pages)</td></tr>
+    <tr><td class="k">Ctrl + X</td><td>Cut</td></tr>
+    <tr><td class="k">Ctrl + V</td><td>Paste: an item copied on the board, a Windows screenshot clip, Print Screen or text from another program</td></tr>
+    <tr><td class="k">Ctrl + A</td><td>Select everything on the page</td></tr>
+    <tr><td class="k">Delete</td><td>Deletes what is selected. With the <b>▤ Pages</b> tab open and nothing selected, deletes the whole page.</td></tr>
+    <tr><td class="k">Enter</td><td>Inside a text box: new line (Shift+Enter closes the box)</td></tr>
+    <tr><td class="k">Tab</td><td>Inside a text box: indents (4 spaces)</td></tr>
+    <tr><td class="k">Esc</td><td>Closes the text box (keeping what you wrote)</td></tr>
+    <tr><td class="k">Ctrl + wheel</td><td>Zoom the board</td></tr>
+  </table>
+
+  <div class="dica">
+    <b>💡 Copy and paste (the smart way):</b> Lousa knows what is on your
+    clipboard, so <b>Ctrl + V</b> does the right thing:
+    <ul>
+      <li>You copied an <b>object from the board</b> (with the arrow ➤) → it pastes the <b>object</b>, even on another page.</li>
+      <li>You clipped an <b>image from outside</b> (Win + Shift + S, Print Screen) → it pastes the <b>image</b>.</li>
+      <li>You copied <b>text</b> from another program or from the internet → it pastes the <b>text</b> on the board.</li>
+    </ul>
+    And if you copy a <b>text from the board</b>, it goes to the normal clipboard —
+    you can send it straight to WhatsApp.
+  </div>
+
+  <div class="dica">
+    <b>💡 Quick summary so you never lose work:</b> work freely, and at the end of the class click
+    <b>📋 Save as</b> → choose the folder and the name → keep the <b>.json</b> file.
+    Next time, <b>📂 Open</b> and choose that file.
+  </div>
+
+  <h2 id="sec8">8. Class tools</h2>
+
+  <p>In the <b>🎲 Class tools</b> tab (on the right side) there are four tools — drag them onto the board.</p>
+
+  <table>
+    <tr><th style="width:70px">Icon</th><th style="width:150px">Tool</th><th>How to use it</th></tr>
+    <tr><td>⏱️</td><td>Stopwatch</td><td>Digital clock. Buttons: <b>▶</b> start, <b>■</b> stop
+    (keeps the time) and <b>↺</b> reset. Clicking the display also starts and stops it.</td></tr>
+    <tr><td>🎲</td><td>Dice</td><td>When you place them, you choose <b>1, 2 or 3 dice</b>.
+    Press the blue <b>🎲 ROLL</b> button (or click the dice) — each die shows 1 to 6.</td></tr>
+    <tr><td>🎯</td><td>Board game</td><td>Choose the <b>path</b> (short 10, medium 18,
+    long 28 squares) and how many <b>pawns</b>. The squares are <b>empty</b> (you write on them);
+    the path starts at <b>Start</b>, ends at <b>Finish</b> and never overlaps.
+    Click to generate another path and <b>drag the pawns</b>.</td></tr>
+    <tr><td>🧩</td><td>Logic grid</td><td>Asks <b>how many categories</b> and <b>how many items</b> per
+    category. It comes out as a <b>staircase</b>: each pair of categories appears once (unused ones show
+    <b>empty</b>). Top items are <b>vertical</b>; the same item appears in the column and the row — renaming
+    it on one side renames it on the other. Mark: <b>X</b>, <b>○</b> or <b>?</b>.</td></tr>
+  </table>
+
+  <p class="dica" style="font-size:9.5pt">💡 With the arrow ➤ they are only selected; to use them, click with the pen.</p>
+
+</div>
+
+<!-- ============================ PAGE: DRAWER AND IMPORT ============================ -->
+<div class="pagina">
+  <h2>9. Taking pages from one lesson to another</h2>
+
+  <p>A student asked a question and you already have the explanation ready in another lesson? There are two ways to bring it.</p>
+
+  <h3>📥 Import from another lesson (for today)</h3>
+  <ol>
+    <li>Click <b>📥 Import pages</b> (bottom bar) — or <b>📥 Import from another lesson</b> inside the ⭐ Drawer tab.</li>
+    <li>Choose the <b>.json</b> file of the old lesson. The window already opens in your default folder.</li>
+    <li>The <b>thumbnails</b> of all its pages appear. Click the ones you want: they get a <b>green border</b> and a ✓.
+    Use <b>✔ Select all</b> if you want the whole lesson.</li>
+    <li>Click <b>📥 Insert into lesson</b>. The pages go in <b>right after the page you are on</b>, in the same order.</li>
+  </ol>
+  <p>The old lesson <b>does not change at all</b>: you take a copy.</p>
+
+  <h3>⭐ The Drawer (for the explanations you always use)</h3>
+  <table>
+    <tr><th style="width:190px">What to do</th><th>How</th></tr>
+    <tr><td>Save a page</td><td>Open the <b>⭐ Drawer</b> tab and click <b>⭐ Save this page</b>. Give it a name (e.g. “Present Perfect – explanation”).
+    Or, in the <b>▤ Pages</b> tab, hover over the thumbnail and click the little <b>star ⭐</b>.</td></tr>
+    <tr><td>Save pages from an old lesson</td><td>In <b>📥 Import</b>, select the pages and click <b>⭐ Save to drawer</b>.</td></tr>
+    <tr><td>Use it in class</td><td>Open the <b>⭐ Drawer</b> and <b>click the page</b>. It goes in right after the current page.</td></tr>
+    <tr><td>Find it fast</td><td>Type in the <b>🔎 Search</b> box: it searches the <b>name</b> and the <b>texts written</b> on the page.</td></tr>
+    <tr><td>Rename or remove</td><td>Hover over the page in the drawer: <b>✏️</b> renames it, <b>🗑️</b> removes it from the drawer.</td></tr>
+  </table>
+
+  <div class="aviso">
+    <b>⚠️ Where the drawer is kept.</b><br>
+    The drawer lives inside <b>Chrome on this computer</b> (and, if you have a default folder, Lousa also writes a copy
+    called <b>gaveta-lousa.json</b> there). Every now and then click <b>💾 Backup</b> (at the bottom of the ⭐ Drawer tab).
+    If you change computers or clear the browser, use <b>📂 Restore</b> and choose that file.
+  </div>
+
+  <div class="fim">Lousa manual — a free tool made by a teacher, for teachers 🤝</div>
+</div>
+
+</body>
+</html>
