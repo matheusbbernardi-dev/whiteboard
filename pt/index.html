@@ -77,6 +77,18 @@
     white-space: pre-wrap; overflow-wrap: break-word; overflow: auto;
   }
 
+  /* editor de texto "o que você vê é o que fica": a moldura é translúcida e as letras
+     de verdade são desenhadas na lousa, embaixo dela */
+  .text-editor.ed-wys {
+    background: rgba(37, 99, 235, 0.05); color: transparent; caret-color: transparent;
+    resize: horizontal; overflow: hidden; padding: 0; border-width: 2px;
+  }
+  .text-editor.ed-wys::selection { background: transparent; color: transparent; }
+  .edCamada { position: fixed; z-index: 51; pointer-events: none; transform-origin: 0 0; width: 0; height: 0; }
+  .edCamada .edSel { position: absolute; background: rgba(37, 99, 235, 0.28); border-radius: 2px; }
+  .edCamada .edCursor { position: absolute; width: 2px; animation: piscaCursor 1.05s steps(1) infinite; }
+  @keyframes piscaCursor { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
   #lens {
     position: fixed; z-index: 40; width: 220px; height: 220px;
     border-radius: 50%; border: 4px solid #1f2937; overflow: hidden;
@@ -205,6 +217,9 @@
   .utilItem:hover { background: #374151; border-color: #6b7280; }
   .utilItem:active { cursor: grabbing; }
   .utilItem b { font-size: 20px; }
+  .tabPerg { display: flex; gap: 18px; justify-content: center; margin: 6px 0 14px; width: 100%; }
+  .tabPerg label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; align-items: center; }
+  .tabPerg input { width: 80px; font-size: 18px; padding: 4px 6px; text-align: center; border: 1px solid #9ca3af; border-radius: 6px; }
   .thumbItem {
     position: relative; border: 2px solid #374151; border-radius: 6px;
     background: #fff; cursor: pointer; overflow: hidden; flex: 0 0 auto;
@@ -432,6 +447,8 @@
     <b>🎯</b><span>Tabuleiro</span></div>
   <div class="utilItem" data-util="cruzamento" draggable="true" title="Lógica (quadradinho de dedução) — arraste pra lousa">
     <b>🧩</b><span>Lógica</span></div>
+  <div class="utilItem" data-util="tabela" draggable="true" title="Tabela (só as linhas e colunas) — arraste pra lousa">
+    <b>▦</b><span>Tabela</span></div>
   <p class="utilDica" style="margin-top:auto">
     Os objetos que você solta aqui vão pra lousa.<br>Depois é só mover e redimensionar.
   </p>
@@ -1217,12 +1234,10 @@ function drawItemRaw(c, it) {
   }
 }
 
-// enquanto você está digitando NÃO desenha a caixa por baixo: o editor já mostra o
-// texto, e com tamanho diferente por palavra as linhas quebram diferente — ia aparecer
-// texto duplicado embaixo da caixa. (na saída/PDF volta a desenhar normal)
+// enquanto você digita, o texto é desenhado normalmente aqui na lousa — a caixa de
+// edição por cima é translúcida, então o que você vê já é o resultado final
 function drawItems(c, list) {
-  const editId = (!exportando && editing && editing.item) ? editing.item.id : null;
-  for (const it of list) { if (editId && it.id === editId) continue; drawItem(c, it); }
+  for (const it of list) drawItem(c, it);
 }
 // idem, mas pra saídas (PDF/miniatura/captura): caixa de texto vazia fica invisível
 function drawItemsFora(c, list) { exportando = true; try { drawItems(c, list); } finally { exportando = false; } }
@@ -1382,6 +1397,7 @@ function drawOverlay() {
 }
 
 function render() {
+  if (ta && editing && editing.item) { try { ajustaCaixaTexto(editing.item, 0, 0, false); } catch (e) {} }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#f1f3f6';   // cinza clarinho da lousa (no PDF/JPG continua branco)
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -1519,7 +1535,7 @@ function stopSounds() { for (const a of sounds.values()) { a.pause(); a.currentT
 /* ============================ utilitários de aula ============================
    ⏱️ cronômetro · 🎲 dados · 🎯 tabuleiro.
    São desenhados na lousa, clicáveis e redimensionáveis como uma imagem. */
-const UTILS = ['stopwatch', 'dice', 'board', 'cruzamento'];
+const UTILS = ['stopwatch', 'dice', 'board', 'cruzamento', 'tabela'];
 const CORES_PEO = ['#dc2626', '#2563eb', '#16a34a', '#f59e0b'];
 function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -2030,6 +2046,7 @@ function drawUtil(c, it) {
   if (it.type === 'dice') { drawDice(c, it); return; }
   if (it.type === 'board') { drawBoard(c, it); return; }
   if (it.type === 'cruzamento') { if (it.grupos) drawLogica(c, it); return; }
+  if (it.type === 'tabela') { if (it.cols && it.rows) drawTabela(c, it); return; }
 }
 
 // em qual parte do utilitário o clique caiu
@@ -2088,6 +2105,93 @@ function movePeao(st, p) {
   });
   if (it.cfg.peoes[st.idx]) it.cfg.peoes[st.idx].casa = melhor;
   render();
+}
+
+/* ---------- TABELA (só a estrutura: linhas e colunas) ----------
+   it.cols = larguras de cada coluna · it.rows = alturas de cada linha.
+   Se você redimensiona a tabela inteira pelas alças, tudo cresce junto (proporção).
+   Arrastando uma linha interna (com a seta ➤), muda SÓ aquela coluna/linha. */
+function somaLista(l) { let s = 0; for (const v of l) s += v; return s; }
+// larguras/alturas reais (já com a escala da tabela)
+function medidasTabela(it) {
+  const sc = somaLista(it.cols) || 1, sr = somaLista(it.rows) || 1;
+  return { cols: it.cols.map(v => v * it.w / sc), rows: it.rows.map(v => v * it.h / sr) };
+}
+function drawTabela(c, it) {
+  const m = medidasTabela(it);
+  c.save();
+  c.strokeStyle = it.color || '#111827';
+  c.lineWidth = it.esp || 2;
+  c.lineCap = 'square';
+  c.beginPath();
+  let x = it.x;
+  c.moveTo(x, it.y); c.lineTo(x, it.y + it.h);
+  for (const w of m.cols) { x += w; c.moveTo(x, it.y); c.lineTo(x, it.y + it.h); }
+  let y = it.y;
+  c.moveTo(it.x, y); c.lineTo(it.x + it.w, y);
+  for (const h of m.rows) { y += h; c.moveTo(it.x, y); c.lineTo(it.x + it.w, y); }
+  c.stroke();
+  c.restore();
+}
+// a linha da tabela que está embaixo do ponteiro (pra arrastar)
+function linhaTabelaAt(p, list) {
+  list = list || items();
+  const tol = 8 / view.scale;
+  for (let i = list.length - 1; i >= 0; i--) {
+    const it = list[i];
+    if (it.type !== 'tabela') continue;
+    const lp = toLocal(p, it);
+    if (lp.x < it.x - tol || lp.x > it.x + it.w + tol || lp.y < it.y - tol || lp.y > it.y + it.h + tol) continue;
+    const m = medidasTabela(it);
+    let x = it.x;
+    for (let k = 0; k < m.cols.length; k++) { x += m.cols[k]; if (Math.abs(lp.x - x) <= tol) return { it, eixo: 'col', idx: k }; }
+    let y = it.y;
+    for (let k = 0; k < m.rows.length; k++) { y += m.rows[k]; if (Math.abs(lp.y - y) <= tol) return { it, eixo: 'row', idx: k }; }
+  }
+  return null;
+}
+// arrastando a linha: só aquela coluna/linha muda; o canto de cima/esquerda fica parado
+function arrastaLinhaTabela(st, p) {
+  const it = findItem(st.id);
+  if (!it) return;
+  const ang = rotOf(st.orig);
+  const d = { x: p.x - st.p0.x, y: p.y - st.p0.y };
+  const u = st.eixo === 'col' ? { x: Math.cos(ang), y: Math.sin(ang) } : { x: -Math.sin(ang), y: Math.cos(ang) };
+  const delta = d.x * u.x + d.y * u.y;
+  const m = medidasTabela(st.orig);
+  const lista = st.eixo === 'col' ? m.cols : m.rows;
+  lista[st.idx] = Math.max(16, lista[st.idx] + delta);
+  it.cols = m.cols.map(v => Math.round(v * 10) / 10);
+  it.rows = m.rows.map(v => Math.round(v * 10) / 10);
+  it.w = somaLista(it.cols); it.h = somaLista(it.rows);
+  // segura o canto de cima/esquerda no mesmo lugar (mesmo com a tabela girada)
+  const o = st.orig, oc = itemCenter(o);
+  const tl = rotPt(o.x, o.y, oc.x, oc.y, ang);
+  const nc = rotPt(it.w / 2, it.h / 2, 0, 0, ang);
+  it.x = tl.x + nc.x - it.w / 2; it.y = tl.y + nc.y - it.h / 2;
+  render();
+}
+// janelinha: quantas linhas e colunas?
+function pedirTabela() {
+  return new Promise(res => {
+    utilResolve = res;
+    document.getElementById('utilTitulo').textContent = 'Como vai ser a tabela?';
+    const cx = document.getElementById('utilOpcoes');
+    cx.innerHTML = `
+      <div class="tabPerg"><label>Linhas <input id="tabLin" type="number" min="1" max="40" value="3"></label>
+      <label>Colunas <input id="tabCol" type="number" min="1" max="20" value="3"></label></div>
+      <button class="tool" id="tabOk" style="background:#2563eb;border-color:#3b82f6;color:#fff">Criar tabela</button>`;
+    const ok = () => {
+      const lin = Math.max(1, Math.min(40, parseInt(document.getElementById('tabLin').value, 10) || 3));
+      const col = Math.max(1, Math.min(20, parseInt(document.getElementById('tabCol').value, 10) || 3));
+      document.getElementById('utilOverlay').style.display = 'none';
+      const r = utilResolve; utilResolve = null; r({ lin, col });
+    };
+    document.getElementById('tabOk').onclick = ok;
+    cx.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') ok(); }));
+    document.getElementById('utilOverlay').style.display = 'flex';
+    setTimeout(() => { const i = document.getElementById('tabLin'); if (i) { i.focus(); i.select(); } }, 30);
+  });
 }
 
 /* ---------- relógio (animação do cronômetro) ---------- */
@@ -2172,6 +2276,9 @@ async function criaUtil(tipo, at) {
       it.estados = [];
       for (let l = 0; l < 20; l++) { const linha = []; for (let i = 0; i < 20; i++) linha.push(0); it.estados.push(linha); }
       it.w = 190 + 20 * 62; it.h = 130 + 20 * 50;
+    } else if (tipo === 'tabela') {
+      it.cols = [180, 180, 180]; it.rows = [60, 60, 60];
+      it.w = 540; it.h = 180;
     } else return;
 
     // 1) o objeto NA LOUSA aparece na hora
@@ -2229,6 +2336,18 @@ async function criaUtil(tipo, at) {
       it.w = 190 + total * 62; it.h = 130 + total * 50;
       posicionaVisivel(it, at);
       autosave(); render();
+    } else if (tipo === 'tabela') {
+      const r = await pedirTabela();
+      if (r) {
+        const cw = Math.max(70, Math.min(180, Math.round(900 / r.col)));
+        const rh = Math.max(36, Math.min(60, Math.round(560 / r.lin)));
+        it.cols = new Array(r.col).fill(cw); it.rows = new Array(r.lin).fill(rh);
+        it.w = cw * r.col; it.h = rh * r.lin;
+        posicionaVisivel(it, at);
+        autosave(); render();
+      }
+      toast('Tabela pronta! Com a seta ➤, arraste uma linha da tabela pra mudar só aquela coluna ou linha ✓');
+      return;
     }
     toast('Pronto! Arraste pra mover e redimensione como quiser ✓');
   } catch (err) {
@@ -2239,84 +2358,312 @@ async function criaUtil(tipo, at) {
 
 /* ============================ texto ============================ */
 let ta = null, editing = null;
+let tabLinhaState = null;      // arrastando uma linha da tabela
 let selTextoLembrada = null;   // palavra selecionada no editor (pra colorir depois)
+
+/* O editor agora é "o que você vê é o que vai ficar": o texto é desenhado na própria
+   lousa enquanto você digita (com cores, tamanhos e negrito de cada palavra), e por cima
+   fica só uma moldura translúcida que recebe o teclado. O cursor piscando e a seleção
+   azul são desenhados por nós, no lugar certo de cada letra. */
+const ED_BORDA = 2;   // borda da moldura (px de tela)
+
+// linhas do texto já com posição (mesma conta que desenhaTextoComCores usa)
+function layoutTexto(it) {
+  const linhas = linhasQuebradas(it, it.bw || 0);
+  const sp = spansAtivos(it);
+  const al = it.align === 'center' ? 0.5 : (it.align === 'right' ? 1 : 0);
+  const larguraCaixa = al ? Math.max(medeTexto(it).w, it.bw || 0) : 0;
+  const out = [];
+  let y = 0;
+  for (const ln of linhas) {
+    const h = altLinhaTexto(it, sp, ln);
+    let x0 = 0;
+    if (al) {
+      const semEsp = (it.text || '').slice(ln.ini, ln.fim).replace(/\s+$/, '').length;
+      x0 = Math.max(0, larguraCaixa - larguraTrecho(it, ln.ini, ln.ini + semEsp)) * al;
+    }
+    out.push({ ini: ln.ini, fim: ln.fim, y, h, x0 });
+    y += h;
+  }
+  if (!out.length) out.push({ ini: 0, fim: 0, y: 0, h: it.size * 1.25, x0: 0 });
+  return out;
+}
+// em qual linha fica a posição `pos` do texto
+function linhaDaPosicao(lay, pos) {
+  for (let i = 0; i < lay.length; i++) {
+    const ln = lay[i];
+    if (pos < ln.ini) return Math.max(0, i - 1);
+    if (pos <= ln.fim) {
+      // quebra "dura" sem espaço (palavra grandona): o fim de uma = começo da outra
+      if (pos === ln.fim && lay[i + 1] && lay[i + 1].ini === pos) return i + 1;
+      return i;
+    }
+  }
+  return lay.length - 1;
+}
+function xDaPosicao(it, ln, pos) {
+  ctx.save();
+  const x = ln.x0 + larguraTrecho(it, ln.ini, Math.max(ln.ini, Math.min(pos, ln.fim)));
+  ctx.restore();
+  return x;
+}
+// posição do texto mais perto de um ponto (coordenadas locais à caixa)
+function posicaoNoPonto(it, lay, lx, ly) {
+  let li = lay.length - 1;
+  for (let i = 0; i < lay.length; i++) { if (ly < lay[i].y + lay[i].h) { li = i; break; } }
+  return posicaoNaLinha(it, lay[li], lx);
+}
+function posicaoNaLinha(it, ln, lx) {
+  let melhor = ln.ini, dist = Infinity;
+  ctx.save();
+  for (let p = ln.ini; p <= ln.fim; p++) {
+    const d = Math.abs(ln.x0 + larguraTrecho(it, ln.ini, p) - lx);
+    if (d < dist) { dist = d; melhor = p; }
+  }
+  ctx.restore();
+  return melhor;
+}
+
+// coloca a moldura e a camada do cursor em cima da caixa (acompanha zoom, giro e tamanho)
+function posicionaEditor() {
+  if (!ta || !editing || !editing.item) return;
+  const it = editing.item;
+  const r = canvas.getBoundingClientRect();
+  const E = view.scale;
+  const b = textBBoxOf(it), ctr = itemCenter(it), ang = rotOf(it);
+  const tl = rotPt(b.x, b.y, ctr.x, ctr.y, ang);
+  const P = 4;                                     // folguinha da moldura em volta do texto
+  const off = rotPt(-P - ED_BORDA, -P - ED_BORDA, 0, 0, ang);
+  const w = Math.round(b.w * E + (P + ED_BORDA) * 2), h = Math.round(b.h * E + (P + ED_BORDA) * 2);
+  editing.ajustando = true;
+  ta.style.left = (r.left + view.ox + tl.x * E + off.x) + 'px';
+  ta.style.top = (r.top + view.oy + tl.y * E + off.y) + 'px';
+  ta.style.width = w + 'px';
+  ta.style.height = h + 'px';
+  ta.style.transformOrigin = '0 0';
+  ta.style.transform = ang ? `rotate(${ang}rad)` : '';
+  editing.wTela = w;
+  editing.ajustando = false;
+  const cam = editing.camada;
+  cam.style.left = (r.left + view.ox + tl.x * E) + 'px';
+  cam.style.top = (r.top + view.oy + tl.y * E) + 'px';
+  cam.style.transform = ang ? `rotate(${ang}rad)` : '';
+  desenhaCursor();
+  posicionaBarraTexto();
+}
+// cursor piscando + seleção azul, letra por letra
+function desenhaCursor() {
+  if (!ta || !editing || !editing.item) return;
+  const it = editing.item, cam = editing.camada, E = view.scale;
+  const lay = layoutTexto(it);
+  const s = ta.selectionStart, f = ta.selectionEnd;
+  let html = '';
+  if (s !== f) {
+    const la = linhaDaPosicao(lay, s), lb = linhaDaPosicao(lay, f);
+    for (let i = la; i <= lb; i++) {
+      const ln = lay[i];
+      const a = i === la ? s : ln.ini, z = i === lb ? f : ln.fim;
+      const xa = xDaPosicao(it, ln, a);
+      let xb = xDaPosicao(it, ln, z);
+      if (i !== lb) xb += it.size * 0.25;       // mostra que a seleção continua na linha de baixo
+      html += `<div class="edSel" style="left:${xa * E}px;top:${ln.y * E}px;width:${Math.max(2, (xb - xa) * E)}px;height:${ln.h * E}px"></div>`;
+    }
+  }
+  const pc = ta.selectionDirection === 'backward' ? s : f;
+  const ln = lay[linhaDaPosicao(lay, pc)];
+  const xc = xDaPosicao(it, ln, pc);
+  const st = estiloEm(it, Math.max(0, pc - 1));
+  html += `<div class="edCursor" style="left:${xc * E - 1}px;top:${ln.y * E}px;height:${ln.h * E}px;background:${st.c}"></div>`;
+  cam.innerHTML = html;
+  editing.marca = null;   // força o laço a reconferir
+}
+// laço leve: só redesenha o cursor quando algo mudou (seleção, zoom, texto...)
+function lacoEditor() {
+  if (!ta || !editing) return;
+  const it = editing.item;
+  const m = [ta.selectionStart, ta.selectionEnd, ta.selectionDirection, view.scale, view.ox, view.oy,
+             it.x, it.y, it.bw, it.bh, it.rot || 0, it.text, it.size, it.align || '', JSON.stringify(it.spans || null),
+             it.bold, it.italic, it.underline, it.color,
+             document.activeElement === ta].join('|');
+  if (m !== editing.marca) {
+    // texto mudou por fora (Ctrl+Z do navegador já passa pelo 'input'), seleção, zoom...
+    posicionaEditor();
+    editing.marca = m;
+  }
+  editing.raf = requestAnimationFrame(lacoEditor);
+}
+
+// quando o texto muda, os estilos de cada palavra andam junto (e o que você digita
+// no meio/fim de uma palavra colorida herda a cor dela, como no Word)
+function ajustaSpansDigitando(it, antigo, novo, cursor) {
+  if (!it.spans || !it.spans.length) return;
+  const a = antigo || '', n = novo || '';
+  if (a === n) return;
+  const maxP = Math.min(a.length, n.length);
+  let p = 0;
+  while (p < maxP && a[p] === n[p]) p++;
+  if (typeof cursor === 'number') p = Math.min(p, cursor);
+  let s = 0;
+  const limS = typeof cursor === 'number' ? Math.max(0, n.length - cursor) : Infinity;
+  while (s < maxP - p && s < limS && a[a.length - 1 - s] === n[n.length - 1 - s]) s++;
+  const fimA = a.length - s, fimN = n.length - s, delta = fimN - fimA;
+  const novos = [];
+  for (const sp of it.spans) {
+    let i = sp.i, f = sp.f;
+    // início
+    if (i >= fimA) i += delta; else if (i > p) i = fimN;
+    // fim
+    if (f >= fimA && f > p) f += delta;
+    else if (f > p) f = p;
+    else if (f === p && fimA === p && sp.i < p) f += delta;   // digitou logo depois da palavra: herda
+    if (f > i) novos.push(clonaSpan(sp, i, f));
+  }
+  it.spans = mesclaSpans(novos);
+  if (!it.spans.length) it.spans = null;
+}
 
 function openTextEditor(pt, item, isNew) {
   commitText(false);
-  const r = canvas.getBoundingClientRect();
-  const E = view.scale;
-  const BX = 6, BY = 3;   // borda+preenchimento da caixa de edição (fica por fora do texto)
-  ta = document.createElement('textarea');
-  ta.className = 'text-editor';
-  ta.wrap = 'soft';          // quebra de linha automática (como o bloco de notas)
-  if (item) {
-    // em cima da caixa do texto, com o tamanho e a cor DELE
-    const b = bboxOf(item), ctr = itemCenter(item), ang = rotOf(item);
-    const tl = rotPt(b.x, b.y, ctr.x, ctr.y, ang);
-    const off = rotPt(-BX, -BY, 0, 0, ang);
-    ta.style.left = (r.left + view.ox + tl.x * E + off.x) + 'px';
-    ta.style.top = (r.top + view.oy + tl.y * E + off.y) + 'px';
-    ta.style.width = Math.max(120, b.w * E + BX * 2) + 'px';
-    ta.style.height = Math.max(item.size * E * 1.4, b.h * E + BY * 2) + 'px';
-    ta.style.fontSize = (item.size * E) + 'px';
-    ta.style.lineHeight = (item.size * E * 1.25) + 'px';
-    ta.style.color = item.color || '#111827';
-    if (ang) { ta.style.transformOrigin = '0 0'; ta.style.transform = `rotate(${ang}rad)`; }
-  } else {
-    // caixa nova: já aparece no tamanho que ela vai ter
-    ta.style.left = (r.left + view.ox + pt.x * E - BX) + 'px';
-    ta.style.top = (r.top + view.oy + pt.y * E - BY) + 'px';
-    ta.style.width = Math.max(120, larguraPadraoTexto(textSize) * E + BX * 2) + 'px';
-    ta.style.height = Math.max(40, textSize * E * 1.6 + BY * 2) + 'px';
-    ta.style.fontSize = (textSize * E) + 'px';
-    ta.style.lineHeight = (textSize * E * 1.25) + 'px';
-    ta.style.color = color;
+  if (!item) {
+    // caixa nova: já nasce como objeto na lousa (vazia), e você digita direto nela
+    pushHistory();
+    item = { id: uid(), type: 'text', x: pt.x, y: pt.y, text: '', size: textSize, color };
+    ajustaCaixaTexto(item, 0, 0, true);
+    items().push(item);
+    sel.clear(); sel.add(item.id);
+    autosave();
   }
-  ta.value = item ? item.text : '';
+  ta = document.createElement('textarea');
+  ta.className = 'text-editor ed-wys';
+  ta.wrap = 'soft';
+  ta.spellcheck = false;
+  ta.value = item.text || '';
+  const camada = document.createElement('div');
+  camada.className = 'edCamada';
   document.body.appendChild(ta);
+  document.body.appendChild(camada);
+  editing = { item, isNew, x: pt.x, y: pt.y, camada, anterior: ta.value, comHist: !!isNew, novo: null };
   ta.focus();
   ta.setSelectionRange(ta.value.length, ta.value.length);
-  // a caixa cresce e encolhe sozinha conforme o texto quebra (igual o bloco de notas)
-  const autoAltura = () => {
-    if (!ta) return;
-    const limite = Math.round(window.innerHeight * 0.7);   // não passa da tela
-    const h = Math.min(limite, Math.max(40, ta.scrollHeight + 6));
-    if (Math.abs(h - ta.offsetHeight) > 1) ta.style.height = h + 'px';
-    posicionaBarraTexto();
-  };
-  ta.addEventListener('input', autoAltura);
-  // selecionar um trecho com o mouse já atualiza a barra (número e N/I/S) daquele trecho
+  aplicaCssCaixa();
+  render();                // desenha e posiciona tudo
+
+  // digitou → o texto da lousa muda na hora (é ele que você vê)
+  ta.addEventListener('input', () => {
+    if (!ta || !editing) return;
+    const it = editing.item, v = ta.value;
+    if (v === it.text) return;
+    if (!editing.comHist) { pushHistory(); editing.comHist = true; }
+    ajustaSpansDigitando(it, it.text, v, ta.selectionEnd);
+    it.text = v;
+    ajustaCaixaTexto(it, 0, 0, false);
+    render();
+  });
   ta.addEventListener('select', () => { if (ta) aplicaCssCaixa(); });
-  setTimeout(autoAltura, 0);
-  editing = { item, isNew, x: pt.x, y: pt.y, w0: ta.offsetWidth, h0: ta.offsetHeight };
-  aplicaCssCaixa();          // tamanho + negrito/itálico/sublinhado da caixa
-  posicionaBarraTexto();     // barra de estilo em cima da caixa
+
+  // arrastar a alcinha do canto muda a LARGURA da caixa (o texto se reacomoda)
+  const ro = new ResizeObserver(() => {
+    if (!ta || !editing || editing.ajustando) return;
+    const w = ta.offsetWidth;
+    if (!editing.wTela || Math.abs(w - editing.wTela) < 2) return;
+    const it = editing.item;
+    it.bw = Math.max(60, (w - (4 + ED_BORDA) * 2) / view.scale);
+    ajustaCaixaTexto(it, 0, 0, false);
+    render();
+  });
+  ro.observe(ta);
+  editing.ro = ro;
+
+  // clicar/arrastar dentro da caixa põe o cursor na letra certa (a do desenho)
+  const pontoLocal = ev => {
+    const it = editing.item;
+    const r = canvas.getBoundingClientRect();
+    const w = { x: (ev.clientX - r.left - view.ox) / view.scale, y: (ev.clientY - r.top - view.oy) / view.scale };
+    const lp = toLocal(w, it);
+    return { x: lp.x - it.x, y: lp.y - it.y };
+  };
+  ta.addEventListener('mousedown', ev => {
+    if (!editing || ev.button !== 0) return;
+    const rc = ta.getBoundingClientRect();
+    if (ev.clientX > rc.right - 18 && ev.clientY > rc.bottom - 18) return;   // é a alcinha de redimensionar
+    ev.preventDefault();
+    ta.focus();
+    const it = editing.item;
+    const lay = layoutTexto(it);
+    const lp = pontoLocal(ev);
+    const pnt = posicaoNoPonto(it, lay, lp.x, lp.y);
+    if (ev.detail === 2) {                       // duplo clique: seleciona a palavra
+      const t = it.text || '';
+      let a = pnt, z = pnt;
+      while (a > 0 && /[\wÀ-ÿ'’-]/.test(t[a - 1])) a--;
+      while (z < t.length && /[\wÀ-ÿ'’-]/.test(t[z])) z++;
+      ta.setSelectionRange(a, z);
+      aplicaCssCaixa();
+      return;
+    }
+    if (ev.detail >= 3) {                        // triplo clique: a linha toda
+      const ln = lay[linhaDaPosicao(lay, pnt)];
+      ta.setSelectionRange(ln.ini, ln.fim);
+      aplicaCssCaixa();
+      return;
+    }
+    const ancora = ev.shiftKey ? (ta.selectionDirection === 'backward' ? ta.selectionEnd : ta.selectionStart) : pnt;
+    const marca = q => {
+      if (q >= ancora) ta.setSelectionRange(ancora, q, 'forward');
+      else ta.setSelectionRange(q, ancora, 'backward');
+    };
+    marca(pnt);
+    const mv = e2 => { if (!ta || !editing) return; const l2 = pontoLocal(e2); marca(posicaoNoPonto(editing.item, layoutTexto(editing.item), l2.x, l2.y)); };
+    const up = () => { document.removeEventListener('mousemove', mv); document.removeEventListener('mouseup', up); if (ta) aplicaCssCaixa(); };
+    document.addEventListener('mousemove', mv);
+    document.addEventListener('mouseup', up);
+  });
+  ta.addEventListener('dblclick', ev => ev.preventDefault());
+
   ta.addEventListener('keydown', ev => {
     // Enter = nova linha (como no OpenBoard). Shift+Enter = sai da caixa.
     if (ev.key === 'Enter' && ev.shiftKey) { ev.preventDefault(); ta.blur(); return; }
-    if (ev.key === 'Enter') return;                       // deixa o Enter pular linha
-    // Tab = indenta (4 espaços) em vez de mudar de campo
-    if (ev.key === 'Tab') {
+    if (ev.key === 'Enter') return;
+    if (ev.key === 'Tab') {                       // Tab = 4 espaços
       ev.preventDefault();
-      const s = ta.selectionStart, f = ta.selectionEnd;
-      ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(f);
-      ta.setSelectionRange(s + 4, s + 4);
-      autoAltura();
+      document.execCommand('insertText', false, '    ');
       return;
     }
     if (ev.key === 'Escape') { ta.removeEventListener('blur', commitText); commitText(); return; }
+    // ↑ ↓ Home End seguem as linhas do DESENHO (não as da moldura invisível)
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ((ev.key === 'Home' || ev.key === 'End') && !ev.ctrlKey)) {
+      ev.preventDefault();
+      const it = editing.item, lay = layoutTexto(it);
+      const pc = ta.selectionDirection === 'backward' ? ta.selectionStart : ta.selectionEnd;
+      const ancora = ta.selectionDirection === 'backward' ? ta.selectionEnd : ta.selectionStart;
+      const li = linhaDaPosicao(lay, pc);
+      let alvo;
+      if (ev.key === 'Home') alvo = lay[li].ini;
+      else if (ev.key === 'End') alvo = lay[li].fim;
+      else {
+        if (editing.xMem == null) editing.xMem = xDaPosicao(it, lay[li], pc);
+        const lj = li + (ev.key === 'ArrowUp' ? -1 : 1);
+        if (lj < 0) alvo = 0;
+        else if (lj >= lay.length) alvo = (it.text || '').length;
+        else alvo = posicaoNaLinha(it, lay[lj], editing.xMem);
+      }
+      if (ev.shiftKey) {
+        if (alvo >= ancora) ta.setSelectionRange(ancora, alvo, 'forward');
+        else ta.setSelectionRange(alvo, ancora, 'backward');
+      } else ta.setSelectionRange(alvo, alvo);
+      aplicaCssCaixa();
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') return;   // mantém a coluna lembrada
+    }
+    editing.xMem = null;
   });
+  ta.addEventListener('keyup', () => { if (ta) aplicaCssCaixa(); });
   ta.addEventListener('blur', commitText);
+  editing.raf = requestAnimationFrame(lacoEditor);
 }
 
 function commitText(voltaParaSelecao) {
   if (!ta || !editing) return;
-  const v = ta.value, info = editing;
-  // você redimensionou a LARGURA da caixa de edição na mão? então grava essa largura
-  // (a altura sempre acompanha o texto, com a quebra de linha automática)
-  const mudouLargura = ta.offsetWidth !== info.w0;
-  const exW = mudouLargura ? Math.max(0, ta.offsetWidth - 12) / view.scale : 0;
-  const exH = 0;
+  const info = editing;
   // se ele tinha uma palavra selecionada e foi clicar no seletor de cor, guarda a seleção
   if (info.item && ta.selectionStart !== ta.selectionEnd &&
       document.activeElement === document.getElementById('colorInput')) {
@@ -2324,33 +2671,22 @@ function commitText(voltaParaSelecao) {
   }
   const el = ta;
   ta = null; editing = null;
+  try { info.ro && info.ro.disconnect(); } catch (e) {}
+  if (info.raf) cancelAnimationFrame(info.raf);
   try { el.remove(); } catch (e) {}
+  try { info.camada.remove(); } catch (e) {}
   escondeBarraTexto();
   // saindo do texto, a ferramenta volta pra seta (➤) — senão o próximo clique
   // criaria outra caixa de texto sem querer
   if (voltaParaSelecao !== false && tool === 'text') aplicarFerramenta('move');
-
-  if (info.item) {
-    if (info.item.text !== v) {
-      pushHistory();
-      ajustaSpans(info.item, info.item.text, v);
+  const it = info.item;
+  if (it) {
+    if (it.text !== el.value) {                  // (segurança) garante o texto final
+      if (!info.comHist) pushHistory();
+      ajustaSpansDigitando(it, it.text, el.value);
+      it.text = el.value;
     }
-    info.item.text = v;
-    ajustaCaixaTexto(info.item, exW, exH, false);
-  } else {
-    // caixa nova é criada mesmo vazia (pra você poder dimensionar antes de digitar)
-    pushHistory();
-    const st = info.novo || null;
-    const it = { id: uid(), type: 'text', x: info.x, y: info.y, text: v, size: st ? st.sz : textSize, color };
-    if (st) {
-      if (st.bo) it.bold = true;
-      if (st.ita) it.italic = true;
-      if (st.sub) it.underline = true;
-      if (st.al === 'center' || st.al === 'right') it.align = st.al;
-    }
-    ajustaCaixaTexto(it, exW, exH, true);
-    items().push(it);
-    sel.clear(); sel.add(it.id);
+    ajustaCaixaTexto(it, 0, 0, false);
   }
   autosave();
   render();
@@ -2825,6 +3161,15 @@ canvas.addEventListener('pointerdown', e => {
         if (h && h.type === 'rotate') { mode = 'rotate'; pushHistory(); rotateState = { id: it.id, center: itemCenter(it) }; return; }
       }
     }
+    // linha de uma tabela: arrasta só aquela coluna/linha
+    const lt = linhaTabelaAt(p);
+    if (lt) {
+      pushHistory();
+      sel.clear(); sel.add(lt.it.id);
+      mode = 'tabLinha';
+      tabLinhaState = { id: lt.it.id, eixo: lt.eixo, idx: lt.idx, p0: p, orig: JSON.parse(JSON.stringify(lt.it)) };
+      render(); return;
+    }
     const alvo = hitItem(p);
     // borda da guia A4 (sem nada em cima): arrasta a guia
     if (!alvo && guiaPerto(p)) {
@@ -2873,7 +3218,12 @@ canvas.addEventListener('pointermove', e => {
     else if (tool === 'move' && guiaPerto(p)) canvas.style.cursor = 'grab';
     else canvas.style.cursor = (tool === 'move') ? 'default' : 'crosshair';
   }
+  if (!mode && tool === 'move') {
+    const lt = linhaTabelaAt(p);
+    if (lt) canvas.style.cursor = lt.eixo === 'col' ? 'col-resize' : 'row-resize';
+  }
   if (!mode) return;
+  if (mode === 'tabLinha' && tabLinhaState) { arrastaLinhaTabela(tabLinhaState, p); return; }
 
   // arrastando a guia A4 (só a referência de papel muda de lugar)
   if (mode === 'guia' && guiaStart) {
@@ -2945,7 +3295,8 @@ function endAction(e) {
   }
   // soltou o mouse: varre até o ponto final (senão sobra pedaço no fim do arrasto)
   if (mode === 'erase' && e && typeof e.clientX === 'number') varrerBorracha(pos(e));
-  if (mode === 'moveSel' || mode === 'resize' || mode === 'rotate' || mode === 'erase' || mode === 'guia') autosave();
+  if (mode === 'moveSel' || mode === 'resize' || mode === 'rotate' || mode === 'erase' || mode === 'guia' || mode === 'tabLinha') autosave();
+  tabLinhaState = null;
   mode = null; dragStart = null; resizeState = null; rotateState = null; eraseLast = null; seekState = null; peaoState = null; guiaStart = null;
   render();
 }
@@ -3859,6 +4210,7 @@ function percorrerSel(fn) {
 }
 let histCorTimer = null;
 function pushCoagido() {          // empilha UMA vez por gesto (a cor vem em várias batidas)
+  if (editing) editing.comHist = false;   // o que for digitado depois vira outro passo do desfazer
   if (histCorTimer) return;
   pushHistory();
   histCorTimer = setTimeout(() => { histCorTimer = null; }, 500);
@@ -3873,11 +4225,11 @@ function selecaoAtiva() {
 function aplicarCor(c) {
   if (!selecaoAtiva()) return false;
   let n = 0;
-  percorrerSel(it => { if (it.type === 'text' || it.type === 'stroke' || it.type === 'forma') n++; });
+  percorrerSel(it => { if (it.type === 'text' || it.type === 'stroke' || it.type === 'forma' || it.type === 'tabela') n++; });
   if (!n) return false;
   pushCoagido();
   percorrerSel(it => {
-    if (it.type === 'text' || it.type === 'stroke' || it.type === 'forma') {
+    if (it.type === 'text' || it.type === 'stroke' || it.type === 'forma' || it.type === 'tabela') {
       it.color = c;
       if (it.type === 'text') it.spans = limpaCorSpans(it.spans);
     }
@@ -3939,25 +4291,27 @@ cores.forEach((c, i) => {
   b.style.background = c;
   // com uma palavra selecionada no editor de texto, o clique na cor não fecha o editor
   b.addEventListener('mousedown', e => {
-    if (ta && ta.selectionStart !== ta.selectionEnd) e.preventDefault();
+    if (ta) e.preventDefault();      // não fecha a caixa que está aberta
   });
   b.onclick = () => {
     color = c; document.getElementById('colorInput').value = c;
     sw.querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b));
     const comSel = !!(ta && ta.selectionStart !== ta.selectionEnd);
-    // sem seleção: a cor do texto inteiro muda na hora (sem fechar a caixa)
-    if (ta && !comSel) ta.style.color = c;
-    // palavra selecionada dentro do editor -> pinta só ela
-    if (comSel && editing) {
-      const ini = ta.selectionStart, fim = ta.selectionEnd;
-      const item = editing.item || garanteItemTexto();   // caixa nova: grava antes de pintar
-      if (item) {
-        pushHistory();
+    if (ta && editing && editing.item) {
+      const item = editing.item;
+      pushCoagido();
+      if (comSel) {
+        // palavra/letra selecionada -> pinta só ela (a caixa continua aberta)
+        const ini = ta.selectionStart, fim = ta.selectionEnd;
         aplicarCorTrecho(item, ini, fim, c);
-        commitText();
-        toast('Palavra colorida ✓');
-        return;
+        ta.setSelectionRange(ini, fim);
+      } else {
+        // sem seleção: a cor do texto inteiro muda na hora (sem fechar a caixa)
+        item.color = c;
+        item.spans = limpaCorSpans(item.spans);
       }
+      autosave(); render();
+      return;
     }
     aplicarCor(c);
   };
