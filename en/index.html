@@ -2693,7 +2693,7 @@ function commitText(voltaParaSelecao) {
 }
 
 /* ============================ barra da caixa de texto (tamanho + B/I/U) ============================ */
-const TAMANHOS = [6, 12, 18, 20, 28, 40, 60, 80];
+const TAMANHOS = [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 36, 40, 44, 48, 54, 60, 66, 72, 80, 96];
 const CAMPO_DE_SPAN = { size: 'sz', bold: 'bo', italic: 'ita', underline: 'sub' };
 
 function defineEstiloEm(it, campo, valor) {
@@ -2908,7 +2908,7 @@ document.getElementById('textBar').addEventListener('mousedown', e => e.preventD
     // abre pra onde NÃO vai cobrir a caixa de texto
     if (aberto) {
       const barEmCima = br.bottom <= tr.top + 2;
-      const cabe = br.top - 52 >= 85;              // 52 = altura da barra de cima
+      const cabe = br.top - 52 >= pop.offsetHeight + 8;   // 52 = altura da barra de cima
       pop.classList.toggle('acima', barEmCima && cabe);
       let esq = br.left + val.offsetLeft;
       if (esq + 196 > window.innerWidth - 8) esq = window.innerWidth - 8 - 196;
